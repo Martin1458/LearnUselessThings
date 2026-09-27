@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Any Weekday</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ANY WEEKDAY</h1>
+  <p class="tagline">Name the weekday of any date from 1600 to 2399</p>
+
+  <!-- Settings -->
+  <div class="settings-card">
+    <div class="settings-row">
+      <span class="settings-label">Method</span>
+      <div class="seg-picker" id="method-picker">
+        <button class="seg-btn" data-v="doomsday" onclick="setMethod('doomsday')">Doomsday</button>
+        <button class="seg-btn" data-v="codes" onclick="setMethod('codes')">Month codes</button>
+      </div>
+    </div>
+    <details class="howto">
+      <summary>How it works</summary>
+      <div id="howto-body"></div>
+    </details>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="sw('learn')">Learn</button>
+    <button class="tab" onclick="sw('drill')">Memorize</button>
+    <button class="tab" onclick="sw('steps')">Steps</button>
+    <button class="tab" onclick="sw('burst')">Burst</button>
+  </div>
+
+  <!-- LEARN -->
+  <div id="m-learn" class="mode">
+    <div class="card">
+      <div class="card-label" id="l-step">Step 1</div>
+      <div class="date-big" id="l-date"></div>
+      <ol class="work" id="l-work"></ol>
+      <div class="q-text" id="l-q"></div>
+      <div class="choices" id="l-choices"></div>
+      <div class="numwrap" id="l-numwrap" hidden>
+        <input class="qi" id="l-num" maxlength="2" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary num-ok" id="l-ok">OK</button>
+      </div>
+      <div class="fb" id="l-fb"></div>
+      <button class="btn btn-primary" id="l-next" data-enter onclick="learnRestart()" hidden style="margin-top:14px">Next date</button>
+    </div>
+  </div>
+
+  <!-- DRILL -->
+  <div id="m-drill" class="mode" hidden>
+    <div class="seg-picker" id="drill-picker" style="margin-bottom:20px">
+      <button class="seg-btn active" data-v="months" onclick="drillPick('months')">Months</button>
+      <button class="seg-btn" data-v="centuries" onclick="drillPick('centuries')">Centuries</button>
+      <button class="seg-btn" data-v="years" onclick="drillPick('years')">Years</button>
+    </div>
+    <div class="card">
+      <div class="card-label" id="d-label"></div>
+      <div class="date-big" id="d-q"></div>
+      <div class="q-sub" id="d-sub"></div>
+      <div class="choices" id="d-choices"></div>
+      <div class="numwrap" id="d-numwrap" hidden>
+        <input class="qi" id="d-num" maxlength="2" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary num-ok" id="d-ok">OK</button>
+      </div>
+      <div class="fb" id="d-fb"></div>
+      <div class="counter" id="d-cnt"></div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div id="m-steps" class="mode" hidden>
+    <div class="seg-picker" id="steps-picker" style="margin-bottom:20px"></div>
+    <div class="card">
+      <div class="card-label" id="s-label"></div>
+      <div class="date-big" id="s-q"></div>
+      <div class="q-sub" id="s-sub"></div>
+      <ol class="work" id="s-work"></ol>
+      <div class="q-text" id="s-ask"></div>
+      <div class="choices" id="s-choices"></div>
+      <div class="numwrap" id="s-numwrap" hidden>
+        <input class="qi" id="s-num" maxlength="3" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary num-ok" id="s-ok">OK</button>
+      </div>
+      <div class="fb" id="s-fb"></div>
+      <div class="counter" id="s-cnt"></div>
+    </div>
+  </div>
+
+  <!-- BURST -->
+  <div id="m-burst" class="mode" hidden>
+    <div class="card" id="b-intro">
+      <div class="card-label">Burst — 10 random dates, against the clock</div>
+      <div class="q-text">The timer starts when you press Start.</div>
+      <button class="btn btn-primary" data-enter onclick="burstStart()">Start</button>
+      <div class="pb-line" id="b-pb"></div>
+    </div>
+    <div class="card" id="b-card" hidden>
+      <div class="card-label" id="b-round">Round 1 of 10</div>
+      <div class="date-big" id="b-date"></div>
+      <div class="choices" id="b-choices"></div>
+      <div class="fb" id="b-fb"></div>
+      <div style="margin-top:14px;display:flex;gap:24px;justify-content:center">
+        <div><div class="timer-big" id="b-timer">0.00</div><div class="timer-label">seconds</div></div>
+        <div><div class="timer-big" id="b-score" style="color:#fdba74">0</div><div class="timer-label">correct</div></div>
+      </div>
+    </div>
+    <div class="done-screen" id="b-done" hidden>
+      <h2 id="b-done-title" style="color:#fdba74">Burst done!</h2>
+      <div style="margin:14px 0">
+        <div class="burst-score-big" id="b-done-score"></div>
+        <div class="burst-sub">out of 10</div>
+      </div>
+      <div class="done-stat">Time: <strong id="b-done-time"></strong>s</div>
+      <div class="done-stat" id="b-done-pb"></div>
+      <ul class="misses" id="b-misses"></ul>
+      <button class="btn btn-primary" data-enter onclick="burstStart()">Go again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

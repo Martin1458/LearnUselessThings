@@ -4,95 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Z &rarr; A</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Courier New', Courier, monospace; background: #0f0f0f; color: #e0e0e0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 16px 60px; }
-    h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 6px; color: #fff; }
-    .tagline { color: #888; font-size: 0.95rem; margin-bottom: 28px; letter-spacing: 0.05em; }
-
-    .tabs { display: flex; gap: 5px; margin-bottom: 32px; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 5px; flex-wrap: wrap; justify-content: center; }
-    .tab { padding: 8px 16px; border-radius: 8px; border: none; background: none; color: #666; cursor: pointer; font-family: inherit; font-size: 0.85rem; font-weight: 600; transition: background 0.15s, color 0.15s; white-space: nowrap; }
-    .tab.active { background: #2563eb; color: #fff; }
-    .tab:hover:not(.active) { color: #ccc; background: #252525; }
-
-    /* Mode containers – flex column so all children centre */
-    .mode { display: flex; flex-direction: column; align-items: center; width: 100%; }
-
-    .strip { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 20px; max-width: 580px; width: 100%; }
-    .tile { width: 33px; height: 33px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; border-radius: 6px; background: #1e1e1e; border: 1px solid #333; color: #555; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .tile.lit  { background: #2563eb; border-color: #3b82f6; color: #fff; }
-    .tile.done { background: #14532d; border-color: #22c55e; color: #86efac; }
-
-    .progress-bar-wrap { width: 100%; max-width: 420px; height: 5px; background: #1e1e1e; border-radius: 99px; margin-bottom: 8px; overflow: hidden; }
-    .progress-bar { height: 100%; background: #2563eb; border-radius: 99px; transition: width 0.3s; }
-    .counter { font-size: 0.8rem; color: #555; margin-bottom: 20px; text-align: center; }
-
-    .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 16px; padding: 30px 36px; text-align: center; width: 100%; max-width: 420px; margin-bottom: 20px; }
-    .card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #555; margin-bottom: 12px; }
-    .big-letter { font-size: 5rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 16px; }
-    .qi { background: #111; border: 2px solid #333; border-radius: 8px; color: #fff; font-family: inherit; font-size: 2rem; font-weight: 700; text-align: center; text-transform: uppercase; width: 72px; height: 64px; outline: none; transition: border-color 0.15s, background 0.15s; }
-    .qi:focus { border-color: #2563eb; }
-    .qi.ok  { border-color: #22c55e; background: #052e16; }
-    .qi.bad { border-color: #ef4444; background: #1a0808; animation: shake 0.28s; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 30%{transform:translateX(-6px)} 70%{transform:translateX(6px)} }
-    .fb { min-height: 22px; font-size: 0.88rem; margin-top: 10px; font-weight: 600; }
-    .fb.ok  { color: #22c55e; }
-    .fb.bad { color: #ef4444; }
-
-    .timer-big { font-size: 2.8rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
-    .timer-label { font-size: 0.72rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
-    .pb-line { font-size: 0.82rem; color: #777; margin-top: 10px; }
-    .pb-line strong { color: #facc15; }
-
-    .done-screen { text-align: center; padding: 8px 0 20px; width: 100%; max-width: 420px; }
-    .done-screen h2 { font-size: 1.9rem; margin-bottom: 10px; }
-    .done-stat { font-size: 0.88rem; color: #888; margin-bottom: 3px; }
-    .done-stat strong { color: #e0e0e0; }
-    .new-pb { color: #22c55e; font-weight: 700; }
-
-    .btn { display: inline-block; padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.04em; transition: background 0.15s; margin: 4px; }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-ghost { background: #1e1e1e; color: #aaa; border: 1px solid #333; }
-    .btn-ghost:hover { background: #2a2a2a; color: #fff; }
-
-    /* gaps mode */
-    .gaps-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 580px; width: 100%; margin-bottom: 20px; }
-    .gtile { width: 33px; height: 33px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; border-radius: 6px; background: #1e1e1e; border: 1px solid #333; color: #aaa; }
-    .gtile input { background: #111; border: 2px solid #444; border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700; text-align: center; text-transform: uppercase; width: 33px; height: 33px; outline: none; padding: 0; transition: border-color 0.15s; }
-    .gtile input:focus { border-color: #2563eb; }
-    .gtile input.ok  { border-color: #22c55e; background: #052e16; color: #86efac; }
-    .gtile input.bad { border-color: #ef4444; background: #1a0808; animation: shake 0.28s; }
-    .gaps-status { font-size: 0.82rem; color: #777; margin-bottom: 14px; text-align: center; }
-    .gaps-status strong { color: #e0e0e0; }
-
-    /* segment picker */
-    .seg-picker { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
-    .seg-btn { padding: 10px 22px; border-radius: 10px; border: 2px solid #333; background: #1a1a1a; color: #aaa; cursor: pointer; font-family: inherit; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; transition: border-color 0.15s, color 0.15s, background 0.15s; }
-    .seg-btn:hover { border-color: #2563eb; color: #fff; background: #1a2a4a; }
-    .seg-btn.active { border-color: #2563eb; color: #fff; background: #2563eb; }
-
-    /* burst score ring */
-    .burst-score { font-size: 3.6rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 6px; }
-    .burst-sub { font-size: 0.8rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; }
-    .burst-q { font-size: 0.75rem; color: #666; margin-bottom: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Z &rarr; A</h1>
   <p class="tagline">Learn the alphabet backwards</p>
 
   <div class="tabs">
-    <button class="tab active" onclick="sw('quiz')">Quiz</button>
+    <button class="tab active" onclick="sw('quiz')">Learn</button>
     <button class="tab" onclick="sw('gaps')">Fill Gaps</button>
-    <button class="tab" onclick="sw('speed')">Speed Drill</button>
-    <button class="tab" onclick="sw('recite')">Recitation</button>
-    <button class="tab" onclick="sw('segment')">Segment</button>
+    <button class="tab" onclick="sw('speed')">Speed</button>
     <button class="tab" onclick="sw('burst')">Burst</button>
   </div>
 
-  <!-- QUIZ -->
+  <!-- LEARN -->
   <div id="m-quiz" class="mode">
+    <div class="seg-picker" id="q-picker">
+      <button class="seg-btn active" onclick="qPick(this,0,25)">All</button>
+      <button class="seg-btn" onclick="qPick(this,0,8)">Z &rarr; R</button>
+      <button class="seg-btn" onclick="qPick(this,9,17)">Q &rarr; I</button>
+      <button class="seg-btn" onclick="qPick(this,18,25)">H &rarr; A</button>
+    </div>
     <div class="strip" id="q-strip"></div>
     <div class="progress-bar-wrap"><div class="progress-bar" id="q-bar" style="width:0%"></div></div>
     <div class="counter" id="q-cnt">0 / 26</div>
@@ -105,7 +37,7 @@
     </div>
     <div class="done-screen" id="q-done" style="display:none">
       <h2 style="color:#22c55e">You did it!</h2>
-      <p style="color:#888;margin:6px 0 20px">Z all the way down to A.</p>
+      <p style="color:#888;margin:6px 0 20px" id="q-done-msg"></p>
       <button class="btn btn-primary" onclick="qRestart()">Try again</button>
     </div>
   </div>
@@ -124,13 +56,13 @@
     </div>
   </div>
 
-  <!-- SPEED DRILL -->
+  <!-- SPEED -->
   <div id="m-speed" class="mode" style="display:none">
     <div class="strip" id="s-strip"></div>
     <div class="progress-bar-wrap"><div class="progress-bar" id="s-bar" style="width:0%"></div></div>
     <div class="counter" id="s-cnt">0 / 26</div>
     <div class="card" id="s-card">
-      <div class="card-label">Speed Drill &mdash; type Z &rarr; A as fast as you can</div>
+      <div class="card-label">Speed &mdash; type Z &rarr; A from memory</div>
       <div class="timer-big" id="s-timer">0.00</div>
       <div class="timer-label">seconds</div>
       <input class="qi" id="s-qi" maxlength="1" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -143,51 +75,6 @@
       <div class="done-stat" id="s-done-errs"></div>
       <div class="done-stat" id="s-done-pb" style="margin:6px 0 20px"></div>
       <button class="btn btn-primary" onclick="sRestart()">Go again</button>
-    </div>
-  </div>
-
-  <!-- RECITATION -->
-  <div id="m-recite" class="mode" style="display:none">
-    <div class="card" id="r-card">
-      <div class="card-label">Recitation &mdash; type Z &rarr; A from memory</div>
-      <div style="font-size:2rem;font-weight:700;color:#fff;margin-bottom:4px" id="r-cnt">0 / 26</div>
-      <div style="font-size:0.75rem;color:#444;margin-bottom:16px">No alphabet shown &mdash; trust your memory</div>
-      <div class="timer-big" id="r-timer">0.00</div>
-      <div class="timer-label">seconds</div>
-      <input class="qi" id="r-qi" maxlength="1" autocomplete="off" autocorrect="off" spellcheck="false">
-      <div class="fb" id="r-fb"></div>
-      <div class="pb-line" id="r-pb"></div>
-    </div>
-    <div class="done-screen" id="r-done" style="display:none">
-      <h2 id="r-done-title" style="color:#22c55e">Memorized!</h2>
-      <div class="done-stat" style="margin:10px 0 3px">Time: <strong id="r-done-time"></strong>s</div>
-      <div class="done-stat" id="r-done-errs"></div>
-      <div class="done-stat" id="r-done-pb" style="margin:6px 0 20px"></div>
-      <button class="btn btn-primary" onclick="rRestart()">Try again</button>
-    </div>
-  </div>
-
-  <!-- SEGMENT DRILL -->
-  <div id="m-segment" class="mode" style="display:none">
-    <div class="seg-picker" id="seg-picker">
-      <button class="seg-btn active" onclick="segPick(0,8)">Z &rarr; R</button>
-      <button class="seg-btn" onclick="segPick(9,17)">Q &rarr; I</button>
-      <button class="seg-btn" onclick="segPick(18,25)">H &rarr; A</button>
-    </div>
-    <div class="strip" id="seg-strip"></div>
-    <div class="progress-bar-wrap"><div class="progress-bar" id="seg-bar" style="width:0%"></div></div>
-    <div class="counter" id="seg-cnt"></div>
-    <div class="card" id="seg-card">
-      <div class="card-label">Current letter</div>
-      <div class="big-letter" id="seg-letter"></div>
-      <div style="font-size:0.82rem;color:#666;margin-bottom:14px">What letter comes next?</div>
-      <input class="qi" id="seg-qi" maxlength="1" autocomplete="off" autocorrect="off" spellcheck="false">
-      <div class="fb" id="seg-fb"></div>
-    </div>
-    <div class="done-screen" id="seg-done" style="display:none">
-      <h2 style="color:#22c55e">Segment done!</h2>
-      <p style="color:#888;margin:6px 0 20px" id="seg-done-msg"></p>
-      <button class="btn btn-primary" onclick="segRestart()">Again</button>
     </div>
   </div>
 
@@ -223,387 +110,6 @@
     </div>
   </div>
 
-  <script>
-    const ALPHA = 'ZYXWVUTSRQPONMLKJIHGFEDCBA'.split('');
-    const MODES = ['quiz','gaps','speed','recite','segment','burst'];
-
-    function sw(m) {
-      MODES.forEach(id => { document.getElementById('m-' + id).style.display = id === m ? '' : 'none'; });
-      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', MODES[i] === m));
-      if (m === 'quiz')    { document.getElementById('q-qi').focus(); }
-      if (m === 'gaps')    gNew();
-      if (m === 'speed')   { sRestart(); }
-      if (m === 'recite')  { rRestart(); }
-      if (m === 'segment') { segRestart(); }
-      if (m === 'burst')   { burstRestart(); }
-    }
-
-    function buildStrip(id, letters) {
-      const el = document.getElementById(id);
-      el.innerHTML = '';
-      letters.forEach((l, i) => {
-        const t = document.createElement('div');
-        t.className = 'tile'; t.id = id + i; t.textContent = l;
-        el.appendChild(t);
-      });
-    }
-    function paintStrip(id, done, total) {
-      for (let i = 0; i < total; i++) {
-        const t = document.getElementById(id + i);
-        if (t) t.className = 'tile' + (i < done ? ' done' : i === done ? ' lit' : '');
-      }
-    }
-    function fmtT(ms) { return (ms / 1000).toFixed(2); }
-    function getPB(k) { return parseFloat(localStorage.getItem(k)) || null; }
-    function setPB(k, v) { localStorage.setItem(k, v); }
-
-    /* ── QUIZ ─────────────────────────────────────── */
-    let qIdx = 0;
-    buildStrip('q-strip', ALPHA);
-
-    function qRender() {
-      paintStrip('q-strip', qIdx, 26);
-      document.getElementById('q-bar').style.width = (qIdx / 26 * 100) + '%';
-      document.getElementById('q-cnt').textContent = qIdx + ' / 26';
-      document.getElementById('q-letter').textContent = ALPHA[qIdx] || '';
-      const qi = document.getElementById('q-qi');
-      qi.value = ''; qi.className = 'qi';
-      document.getElementById('q-fb').textContent = '';
-      document.getElementById('q-fb').className = 'fb';
-      qi.focus();
-    }
-    function qRestart() {
-      qIdx = 0;
-      document.getElementById('q-card').style.display = '';
-      document.getElementById('q-done').style.display = 'none';
-      qRender();
-    }
-    function qFinish() {
-      document.getElementById('q-card').style.display = 'none';
-      document.getElementById('q-done').style.display = '';
-      paintStrip('q-strip', 26, 26);
-      document.getElementById('q-bar').style.width = '100%';
-      document.getElementById('q-cnt').textContent = '26 / 26';
-    }
-    document.getElementById('q-qi').addEventListener('input', function() {
-      const v = this.value.toUpperCase(); this.value = '';
-      if (!v || qIdx > 24) return;
-      const exp = ALPHA[qIdx + 1];
-      if (v === exp) {
-        this.className = 'qi ok';
-        document.getElementById('q-fb').textContent = 'Correct!';
-        document.getElementById('q-fb').className = 'fb ok';
-        qIdx++;
-        if (qIdx >= 25) setTimeout(qFinish, 420); else setTimeout(qRender, 420);
-      } else {
-        this.className = 'qi bad';
-        document.getElementById('q-fb').textContent = 'Hint: ' + exp;
-        document.getElementById('q-fb').className = 'fb bad';
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 650);
-      }
-    });
-    qRender();
-
-    /* ── FILL GAPS ────────────────────────────────── */
-    let gDone = 0, gTotal = 0;
-    function gNew() {
-      document.getElementById('g-done').style.display = 'none';
-      gDone = 0; gTotal = 10;
-      const idx = Array.from({length:26},(_,i)=>i).sort(()=>Math.random()-0.5).slice(0,10);
-      const blanks = new Set(idx);
-      const row = document.getElementById('g-row');
-      row.innerHTML = '';
-      ALPHA.forEach((l, i) => {
-        const tile = document.createElement('div');
-        tile.className = 'gtile';
-        if (blanks.has(i)) {
-          const inp = document.createElement('input');
-          inp.maxLength = 1; inp.autocomplete = 'off'; inp.dataset.ans = l;
-          inp.addEventListener('input', gCheck);
-          tile.appendChild(inp);
-        } else {
-          tile.textContent = l;
-        }
-        row.appendChild(tile);
-      });
-      document.getElementById('g-status').innerHTML = 'Fill the <strong>' + gTotal + '</strong> blanks';
-      const first = row.querySelector('input');
-      if (first) first.focus();
-    }
-    function gCheck(e) {
-      const inp = e.target, v = inp.value.toUpperCase(); inp.value = v;
-      if (!v) return;
-      if (v === inp.dataset.ans) {
-        inp.className = 'ok'; inp.disabled = true;
-        gDone++;
-        document.getElementById('g-status').innerHTML = '<strong>' + gDone + '</strong> / ' + gTotal + ' filled';
-        const next = document.querySelector('#g-row input:not(:disabled)');
-        if (next) next.focus();
-        if (gDone >= gTotal) setTimeout(() => document.getElementById('g-done').style.display = '', 350);
-      } else {
-        inp.className = 'bad'; inp.value = '';
-        setTimeout(() => { inp.className = ''; inp.focus(); }, 550);
-      }
-    }
-
-    /* ── SPEED DRILL ─────────────────────────────── */
-    let sIdx = 0, sStart = null, sErrors = 0, sTick = null;
-    buildStrip('s-strip', ALPHA);
-
-    function sRestart() {
-      clearInterval(sTick); sIdx = 0; sErrors = 0; sStart = null;
-      document.getElementById('s-card').style.display = '';
-      document.getElementById('s-done').style.display = 'none';
-      document.getElementById('s-timer').textContent = '0.00';
-      document.getElementById('s-bar').style.width = '0%';
-      document.getElementById('s-cnt').textContent = '0 / 26';
-      document.getElementById('s-fb').textContent = '';
-      document.getElementById('s-fb').className = 'fb';
-      const qi = document.getElementById('s-qi');
-      qi.value = ''; qi.className = 'qi'; qi.placeholder = 'Z';
-      paintStrip('s-strip', 0, 26);
-      const pb = getPB('za-speed-pb');
-      document.getElementById('s-pb').innerHTML = pb ? 'Best: <strong>' + fmtT(pb) + 's</strong>' : 'No best yet';
-      qi.focus();
-    }
-    document.getElementById('s-qi').addEventListener('input', function() {
-      const v = this.value.toUpperCase(); this.value = '';
-      if (!v) return;
-      if (!sStart) {
-        sStart = performance.now();
-        sTick = setInterval(() => {
-          document.getElementById('s-timer').textContent = fmtT(performance.now() - sStart);
-        }, 50);
-      }
-      if (v === ALPHA[sIdx]) {
-        this.className = 'qi ok'; sIdx++;
-        paintStrip('s-strip', sIdx, 26);
-        document.getElementById('s-bar').style.width = (sIdx / 26 * 100) + '%';
-        document.getElementById('s-cnt').textContent = sIdx + ' / 26';
-        document.getElementById('s-fb').textContent = '';
-        if (sIdx >= 26) { setTimeout(sFinish, 80); return; }
-        this.placeholder = ALPHA[sIdx];
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 180);
-      } else {
-        sErrors++;
-        this.className = 'qi bad';
-        document.getElementById('s-fb').textContent = 'Need: ' + ALPHA[sIdx];
-        document.getElementById('s-fb').className = 'fb bad';
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 450);
-      }
-    });
-    function sFinish() {
-      clearInterval(sTick);
-      const ms = performance.now() - sStart;
-      const pb = getPB('za-speed-pb'), isNew = !pb || ms < pb;
-      if (isNew) setPB('za-speed-pb', ms);
-      document.getElementById('s-card').style.display = 'none';
-      document.getElementById('s-done').style.display = '';
-      document.getElementById('s-done-title').textContent = isNew ? 'New best!' : 'Done!';
-      document.getElementById('s-done-title').style.color = isNew ? '#facc15' : '#22c55e';
-      document.getElementById('s-done-time').textContent = fmtT(ms);
-      document.getElementById('s-done-errs').innerHTML = sErrors === 0
-        ? '<span style="color:#22c55e">No errors</span>'
-        : sErrors + ' error' + (sErrors > 1 ? 's' : '');
-      document.getElementById('s-done-pb').innerHTML = isNew
-        ? '<span class="new-pb">New personal best!</span>'
-        : 'Best: <strong>' + fmtT(pb) + 's</strong>';
-      paintStrip('s-strip', 26, 26);
-    }
-
-    /* ── RECITATION ──────────────────────────────── */
-    let rIdx = 0, rStart = null, rErrors = 0, rTick = null;
-
-    function rRestart() {
-      clearInterval(rTick); rIdx = 0; rErrors = 0; rStart = null;
-      document.getElementById('r-card').style.display = '';
-      document.getElementById('r-done').style.display = 'none';
-      document.getElementById('r-timer').textContent = '0.00';
-      document.getElementById('r-cnt').textContent = '0 / 26';
-      document.getElementById('r-fb').textContent = '';
-      document.getElementById('r-fb').className = 'fb';
-      const qi = document.getElementById('r-qi');
-      qi.value = ''; qi.className = 'qi'; qi.placeholder = '?';
-      const pb = getPB('za-recite-pb');
-      document.getElementById('r-pb').innerHTML = pb ? 'Best: <strong>' + fmtT(pb) + 's</strong>' : 'No best yet';
-      qi.focus();
-    }
-    document.getElementById('r-qi').addEventListener('input', function() {
-      const v = this.value.toUpperCase(); this.value = '';
-      if (!v) return;
-      if (!rStart) {
-        rStart = performance.now();
-        rTick = setInterval(() => {
-          document.getElementById('r-timer').textContent = fmtT(performance.now() - rStart);
-        }, 50);
-      }
-      if (v === ALPHA[rIdx]) {
-        this.className = 'qi ok'; rIdx++;
-        document.getElementById('r-cnt').textContent = rIdx + ' / 26';
-        document.getElementById('r-fb').textContent = '';
-        if (rIdx >= 26) { setTimeout(rFinish, 80); return; }
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 180);
-      } else {
-        rErrors++;
-        this.className = 'qi bad';
-        document.getElementById('r-fb').textContent = 'Wrong — keep going';
-        document.getElementById('r-fb').className = 'fb bad';
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 450);
-      }
-    });
-    function rFinish() {
-      clearInterval(rTick);
-      const ms = performance.now() - rStart;
-      const pb = getPB('za-recite-pb'), isNew = !pb || ms < pb;
-      if (isNew) setPB('za-recite-pb', ms);
-      document.getElementById('r-card').style.display = 'none';
-      document.getElementById('r-done').style.display = '';
-      document.getElementById('r-done-title').textContent = isNew ? 'New best!' : 'Memorized!';
-      document.getElementById('r-done-title').style.color = isNew ? '#facc15' : '#22c55e';
-      document.getElementById('r-done-time').textContent = fmtT(ms);
-      document.getElementById('r-done-errs').innerHTML = rErrors === 0
-        ? '<span style="color:#22c55e">Perfect — no errors!</span>'
-        : rErrors + ' error' + (rErrors > 1 ? 's' : '');
-      document.getElementById('r-done-pb').innerHTML = isNew
-        ? '<span class="new-pb">New personal best!</span>'
-        : 'Best: <strong>' + fmtT(pb) + 's</strong>';
-    }
-
-    /* ── SEGMENT DRILL ───────────────────────────── */
-    let segFrom = 0, segTo = 8, segIdx = 0, segErrors = 0;
-    let segLetters = [];
-
-    function segPick(from, to) {
-      segFrom = from; segTo = to;
-      document.querySelectorAll('.seg-btn').forEach((b, i) => {
-        b.classList.toggle('active', [0, 9, 18][i] === from);
-      });
-      segRestart();
-    }
-    function segRestart() {
-      segLetters = ALPHA.slice(segFrom, segTo + 1);
-      segIdx = 0; segErrors = 0;
-      buildStrip('seg-strip', segLetters);
-      document.getElementById('seg-card').style.display = '';
-      document.getElementById('seg-done').style.display = 'none';
-      segRender();
-    }
-    function segRender() {
-      const total = segLetters.length - 1;
-      paintStrip('seg-strip', segIdx, segLetters.length);
-      document.getElementById('seg-bar').style.width = (segIdx / total * 100) + '%';
-      document.getElementById('seg-cnt').textContent = segIdx + ' / ' + total;
-      document.getElementById('seg-letter').textContent = segLetters[segIdx] || '';
-      const qi = document.getElementById('seg-qi');
-      qi.value = ''; qi.className = 'qi';
-      document.getElementById('seg-fb').textContent = '';
-      document.getElementById('seg-fb').className = 'fb';
-      qi.focus();
-    }
-    function segFinish() {
-      paintStrip('seg-strip', segLetters.length, segLetters.length);
-      document.getElementById('seg-bar').style.width = '100%';
-      document.getElementById('seg-card').style.display = 'none';
-      document.getElementById('seg-done').style.display = '';
-      const range = segLetters[0] + ' → ' + segLetters[segLetters.length - 1];
-      document.getElementById('seg-done-msg').textContent =
-        range + (segErrors === 0 ? ' — perfect run!' : ' — ' + segErrors + ' error' + (segErrors > 1 ? 's' : ''));
-    }
-    document.getElementById('seg-qi').addEventListener('input', function() {
-      const v = this.value.toUpperCase(); this.value = '';
-      if (!v || segIdx >= segLetters.length - 1) return;
-      const exp = segLetters[segIdx + 1];
-      if (v === exp) {
-        this.className = 'qi ok';
-        document.getElementById('seg-fb').textContent = 'Correct!';
-        document.getElementById('seg-fb').className = 'fb ok';
-        segIdx++;
-        if (segIdx >= segLetters.length - 1) setTimeout(segFinish, 420);
-        else setTimeout(segRender, 420);
-      } else {
-        segErrors++;
-        this.className = 'qi bad';
-        document.getElementById('seg-fb').textContent = 'Hint: ' + exp;
-        document.getElementById('seg-fb').className = 'fb bad';
-        setTimeout(() => { this.className = 'qi'; this.focus(); }, 650);
-      }
-    });
-
-    /* ── BURST ───────────────────────────────────── */
-    let burstRound = 0, burstCorrect = 0, burstErrors = 0;
-    let burstQuestions = [], burstStart = null, burstTick = null;
-
-    function burstRestart() {
-      clearInterval(burstTick);
-      burstRound = 0; burstCorrect = 0; burstErrors = 0; burstStart = null;
-      // Pick 10 random positions from 0..24 (need ALPHA[pos+1] to exist)
-      const pool = Array.from({length:25},(_,i)=>i).sort(()=>Math.random()-0.5).slice(0,10);
-      burstQuestions = pool;
-      document.getElementById('burst-card').style.display = '';
-      document.getElementById('burst-done').style.display = 'none';
-      document.getElementById('burst-timer').textContent = '0.00';
-      document.getElementById('burst-score-live').textContent = '0';
-      document.getElementById('burst-fb').textContent = '';
-      document.getElementById('burst-fb').className = 'fb';
-      const qi = document.getElementById('burst-qi');
-      qi.value = ''; qi.className = 'qi';
-      burstRenderRound();
-      qi.focus();
-    }
-    function burstRenderRound() {
-      const q = burstQuestions[burstRound];
-      document.getElementById('burst-q').textContent = 'Round ' + (burstRound + 1) + ' of 10';
-      document.getElementById('burst-letter').textContent = ALPHA[q];
-      const qi = document.getElementById('burst-qi');
-      qi.value = ''; qi.className = 'qi';
-      document.getElementById('burst-fb').textContent = '';
-      document.getElementById('burst-fb').className = 'fb';
-      qi.focus();
-    }
-    document.getElementById('burst-qi').addEventListener('input', function() {
-      const v = this.value.toUpperCase(); this.value = '';
-      if (!v) return;
-      if (!burstStart) {
-        burstStart = performance.now();
-        burstTick = setInterval(() => {
-          document.getElementById('burst-timer').textContent = fmtT(performance.now() - burstStart);
-        }, 50);
-      }
-      const q = burstQuestions[burstRound];
-      const exp = ALPHA[q + 1];
-      if (v === exp) {
-        burstCorrect++;
-        this.className = 'qi ok';
-        document.getElementById('burst-fb').textContent = 'Yes!';
-        document.getElementById('burst-fb').className = 'fb ok';
-        document.getElementById('burst-score-live').textContent = burstCorrect;
-        burstRound++;
-        if (burstRound >= 10) { setTimeout(burstFinish, 400); return; }
-        setTimeout(burstRenderRound, 380);
-      } else {
-        burstErrors++;
-        this.className = 'qi bad';
-        document.getElementById('burst-fb').textContent = 'Answer: ' + exp;
-        document.getElementById('burst-fb').className = 'fb bad';
-        burstRound++;
-        if (burstRound >= 10) { setTimeout(burstFinish, 700); return; }
-        setTimeout(burstRenderRound, 680);
-      }
-    });
-    function burstFinish() {
-      clearInterval(burstTick);
-      const ms = performance.now() - burstStart;
-      document.getElementById('burst-card').style.display = 'none';
-      document.getElementById('burst-done').style.display = '';
-      const perfect = burstCorrect === 10;
-      document.getElementById('burst-done-title').textContent = perfect ? 'Perfect!' : 'Burst done!';
-      document.getElementById('burst-done-title').style.color = perfect ? '#facc15' : '#22c55e';
-      document.getElementById('burst-done-score').textContent = burstCorrect;
-      document.getElementById('burst-done-time').textContent = fmtT(ms);
-      document.getElementById('burst-done-errs').innerHTML = burstErrors === 0
-        ? '<span style="color:#22c55e">No errors!</span>'
-        : burstErrors + ' error' + (burstErrors > 1 ? 's' : '');
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
